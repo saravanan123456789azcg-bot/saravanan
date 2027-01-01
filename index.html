@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Kanban Board - Week 3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>My Kanban Board</h1>
+    <p>Organize your tasks and track your progress</p>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search tasks..."
+        aria-label="Search tasks"
+      >
+
+      <form id="taskForm">
+        <input
+          type="text"
+          id="taskTitle"
+          placeholder="Enter a new task"
+          required
+        >
+
+        <select id="taskPriority">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <button id="importBtn" type="button">
+        Import Sample Tasks
+      </button>
+
+      <button id="clearBtn" type="button" class="clear-btn">
+        Clear Board
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="board">
+
+      <div class="column" data-status="todo">
+        <h2>To Do <span id="todoCount">0</span></h2>
+        <div class="task-list" id="todoList"></div>
+      </div>
+
+      <div class="column" data-status="progress">
+        <h2>In Progress <span id="progressCount">0</span></h2>
+        <div class="task-list" id="progressList"></div>
+      </div>
+
+      <div class="column" data-status="done">
+        <h2>Done <span id="doneCount">0</span></h2>
+        <div class="task-list" id="doneList"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
