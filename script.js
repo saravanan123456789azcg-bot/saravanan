@@ -243,3 +243,16 @@ clearBtn.addEventListener("click", () => {
 
 // Initial display
 renderTasks();
+// Enable drag and drop
+card.draggable = true;
+card.dataset.taskId = task.id;
+
+card.addEventListener("dragstart", (event) => {
+    event.dataTransfer.setData("text/plain", String(task.id));
+    event.dataTransfer.effectAllowed = "move";
+    card.classList.add("dragging");
+});
+
+card.addEventListener("dragend", () => {
+    card.classList.remove("dragging");
+});
