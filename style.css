@@ -180,3 +180,65 @@ button:hover {
     min-width: 120px;
   }
 }
+/* Week 4 - Drag and Drop */
+
+.task-card {
+    cursor: grab;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.dragging {
+    opacity: 0.45;
+    transform: scale(0.97);
+}
+
+.column.drag-over {
+    background: #d5e5ff;
+    outline: 2px dashed #3159a5;
+    outline-offset: -5px;
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid #3159a5;
+    outline-offset: 3px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 375px) {
+    body {
+        padding: 10px;
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .column {
+        min-width: 0;
+        padding: 14px;
+    }
+
+    #taskForm {
+        flex-direction: column;
+    }
+
+    #taskForm input,
+    #taskForm select,
+    #taskForm button {
+        width: 100%;
+    }
+
+    .toolbar > * {
+        max-width: 100%;
+    }
+}
