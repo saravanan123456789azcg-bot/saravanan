@@ -256,3 +256,34 @@ card.addEventListener("dragstart", (event) => {
 card.addEventListener("dragend", () => {
     card.classList.remove("dragging");
 });
+// Drag and drop functionality
+document.querySelectorAll(".column").forEach(column => {
+
+    column.addEventListener("dragover", event => {
+        event.preventDefault();
+        column.classList.add("drag-over");
+    });
+
+    column.addEventListener("dragleave", event => {
+        if (!column.contains(event.relatedTarget)) {
+            column.classList.remove("drag-over");
+        }
+    });
+
+    column.addEventListener("drop", event => {
+        event.preventDefault();
+
+        column.classList.remove("drag-over");
+
+        const taskId = event.dataTransfer.getData("text/plain");
+        const newStatus = column.dataset.status;
+
+        const task = tasks.find(t => String(t.id) === taskId);
+
+        if (task && newStatus) {
+            moveTask(task.id, newStatus);
+            showMessage("Task moved successfully!");
+        }
+    });
+
+});
